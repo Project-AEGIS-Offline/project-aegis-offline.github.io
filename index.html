@@ -1,20 +1,783 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project AEGIS</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0f0e; color: #d8e2dc; font-family: system-ui, sans-serif; text-align: center; padding: 2rem; }
-  h1 { letter-spacing: 0.12em; font-size: 2rem; margin: 0 0 0.5rem; }
-  p { margin: 0.25rem 0; color: #9fb3aa; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project AEGIS | Offline emergency reference</title>
+  <meta name="description" content="Project AEGIS is an offline emergency reference: 25 first aid guides, 157 Wikipedia articles, maps, wild food, radio reference and a live USB image. No network, no install, no server.">
+  <meta name="theme-color" content="#060b09">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>PROJECT AEGIS</h1>
-    <p>Aid, Emergency Guides, and Information System</p>
-    <p>The landing page is being built. Check back soon.</p>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 48 48">
+        <path d="M24 3 42 9v14c0 11-8 18-18 22C14 41 6 34 6 23V9z" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M24 12 27.6 20.4 36 24l-8.4 3.6L24 36l-3.6-8.4L12 24l8.4-3.6z" fill="currentColor"/>
+        <circle cx="24" cy="24" r="2" fill="#0a1210"/>
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="2"/>
+        <path d="M12 8v8M8 12h8"/>
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 6.5C10 5 7.5 4.5 4 4.5V19c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2z"/>
+        <path d="M12 6.5V21"/>
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/>
+        <path d="M9 4v13.5M15 6.5V20"/>
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 4c-9 0-14 4-14 10a6 6 0 0 0 6 6c6 0 8-6 8-16z"/>
+        <path d="M4 21c2-6 6-10 11-13"/>
+      </symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="7" width="18" height="12" rx="2"/>
+        <path d="m7 7 10-4"/>
+        <circle cx="8" cy="13" r="2.5"/>
+        <path d="M13 11h5M13 15h5"/>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="6.5"/>
+        <path d="m16 16 4.5 4.5"/>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/>
+        <path d="M4 20h16"/>
+      </symbol>
+      <symbol id="i-usb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 3h6v4H9z"/>
+        <path d="M8 7h8v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/>
+        <path d="M12 11v6M10 14h4"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 20 6v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6z"/>
+        <path d="m8.5 12 2.4 2.4 4.6-5"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="8" width="12" height="12" rx="2"/>
+        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+      </symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 22 20H2z"/>
+        <path d="M12 9v5M12 17v.2"/>
+      </symbol>
+      <symbol id="i-source" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5 12 4.5 4.5L19 7"/>
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <path d="m7 9 3 3-3 3M12 15h5"/>
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 21V4"/>
+        <path d="M5 5h12l-2 4 2 4H5"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="topbar-status"><span class="dot" aria-hidden="true"></span>Offline by design</span>
+      <span class="topbar-meta">Field reference &middot; v1.0 &middot; December 2026</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Project AEGIS, back to top">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg>
+        <span class="brand-text">
+          <span class="brand-name">Project AEGIS</span>
+          <span class="brand-sub">Aid, Emergency Guides, &amp; Information System</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <ul>
+          <li class="nav-optional"><a href="#what">What it is</a></li>
+          <li><a href="#inside">Inside</a></li>
+          <li><a href="#screens">Screens</a></li>
+          <li class="nav-optional"><a href="#how">How it works</a></li>
+          <li><a href="#limits">Limits</a></li>
+          <li><a href="#download">Get it</a></li>
+          <li><a href="#source">Source</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Aid, Emergency Guides, &amp; Information System</p>
+          <h1>When the network is gone, the <span class="hl">manual stays.</span></h1>
+          <p class="hero-lede">Project AEGIS is an offline emergency reference for first aid, survival facts, maps, wild food and radio. It runs in a browser from a folder or a USB stick. No network. No install. No server.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://anondrop.net/hfzf5a4litzdg43ucwwa" target="_blank" rel="noopener">
+              <span class="btn-label">Download the offline app</span>
+              <span class="btn-meta">ZIP &middot; 1,646,963 bytes</span>
+            </a>
+            <a class="btn btn-secondary" href="https://anondrop.net/zlegsfwm55io3m7cbv3a" target="_blank" rel="noopener">
+              <span class="btn-label">Get the live USB image</span>
+              <span class="btn-meta">ISO &middot; 444,088,320 bytes</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/Project-AEGIS-Offline/Project-AEGIS" target="_blank" rel="noopener">
+              <span class="btn-label">View the source</span>
+              <span class="btn-meta">GitHub &middot; app and docs</span>
+            </a>
+          </div>
+          <ul class="hero-facts">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>No network</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>No install</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>No server</li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Works from file://</li>
+          </ul>
+        </div>
+
+        <aside class="unit" aria-label="AEGIS at a glance">
+          <div class="unit-head">
+            <span>Field unit // AEGIS-01</span>
+            <span class="unit-state"><span class="dot" aria-hidden="true"></span>Ready offline</span>
+          </div>
+          <div class="unit-compass">
+            <svg class="compass" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+              <circle cx="160" cy="160" r="146" fill="none" stroke="#1b3228" stroke-width="1" stroke-dasharray="1 7"/>
+              <circle cx="160" cy="160" r="132" fill="none" stroke="#2e4d3f" stroke-width="1.5"/>
+              <circle cx="160" cy="160" r="122" fill="none" stroke="#3a5c4b" stroke-width="1.4" stroke-dasharray="1 9.646"/>
+              <circle cx="160" cy="160" r="126" fill="none" stroke="#ffb224" stroke-width="4" stroke-dasharray="2 30.99"/>
+              <circle cx="160" cy="160" r="108" fill="rgba(140,201,160,.025)" stroke="#1e332a" stroke-width="1"/>
+              <path d="M160 28v18M160 274v18M28 160h18M274 160h18" stroke="#3a5c4b" stroke-width="1.4" fill="none"/>
+              <text x="160" y="62" text-anchor="middle" class="compass-letter compass-n">N</text>
+              <text x="258" y="165" text-anchor="middle" class="compass-letter">E</text>
+              <text x="160" y="269" text-anchor="middle" class="compass-letter">S</text>
+              <text x="62" y="165" text-anchor="middle" class="compass-letter">W</text>
+              <g class="needle">
+                <polygon points="160,64 171,160 160,172 149,160" fill="#ffb224"/>
+                <polygon points="160,256 171,160 160,148 149,160" fill="#1a2c23" stroke="#3a5c4b" stroke-width="1.4"/>
+                <line x1="160" y1="64" x2="160" y2="256" stroke="#0a1210" stroke-width="1" opacity=".35"/>
+              </g>
+              <circle cx="160" cy="160" r="8" fill="#0a1210" stroke="#ffb224" stroke-width="2"/>
+              <circle cx="160" cy="160" r="2.5" fill="#ffb224"/>
+            </svg>
+          </div>
+          <dl class="unit-readout">
+            <div><dt>Library</dt><dd><strong>157</strong> articles</dd></div>
+            <div><dt>Guides</dt><dd><strong>25</strong> protocols</dd></div>
+            <div><dt>Map places</dt><dd><strong>243</strong></dd></div>
+            <div><dt>Food entries</dt><dd><strong>39</strong></dd></div>
+            <div><dt>Radio channels</dt><dd><strong>85</strong></dd></div>
+            <div><dt>Network</dt><dd>None</dd></div>
+          </dl>
+          <div class="unit-foot">Runs from a folder, a USB stick, or a bootable USB image.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">01 / What it is</p>
+          <h2>One folder. Any computer. No connection.</h2>
+          <p class="lede">AEGIS is a set of emergency guides, Wikipedia articles, maps, a wild food guide, a radio reference and a local helper. The whole app is plain files. Open <code>aegis/index.html</code> in a modern browser and it starts.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-top">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-usb"></use></svg></span>
+              <span class="feature-index">01</span>
+            </div>
+            <h3>Runs from a folder or a USB stick</h3>
+            <p>Copy the <code>aegis</code> folder to a USB drive. Open <code>index.html</code> on Windows, macOS or Linux. Keep the folder structure together.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-top">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+              <span class="feature-index">02</span>
+            </div>
+            <h3>Offline by design</h3>
+            <p>Scripts, styles, fonts, maps and articles travel inside the folder. The app makes no network requests and needs no web server.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-top">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flag"></use></svg></span>
+              <span class="feature-index">03</span>
+            </div>
+            <h3>Built as a backup</h3>
+            <p>Use it when the internet is down or a signal is not there. Read the limits below, keep a copy with you and test it before you need it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="inside">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">02 / What is inside</p>
+          <h2>Six modules, filled with stored text.</h2>
+          <p class="lede">Every number below is real content in version 1.0. Nothing loads from the network. The whole library fits in a 1.6 MB zip file.</p>
+        </div>
+
+        <div class="stats reveal" aria-label="Contents by the numbers">
+          <div class="stat"><span class="stat-num">157</span><span class="stat-label">Wikipedia articles</span></div>
+          <div class="stat"><span class="stat-num">577,362</span><span class="stat-label">Words in the library</span></div>
+          <div class="stat"><span class="stat-num">25</span><span class="stat-label">Emergency guides</span></div>
+          <div class="stat"><span class="stat-num">10</span><span class="stat-label">Regions with emergency numbers</span></div>
+          <div class="stat"><span class="stat-num">243</span><span class="stat-label">Places on the map</span></div>
+          <div class="stat"><span class="stat-num">39</span><span class="stat-label">Wilderness food entries</span></div>
+          <div class="stat"><span class="stat-num">85</span><span class="stat-label">Radio channels</span></div>
+          <div class="stat"><span class="stat-num">10</span><span class="stat-label">Radio services</span></div>
+        </div>
+
+        <div class="module-grid">
+          <article class="module reveal">
+            <div class="module-head">
+              <span class="module-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span>
+              <div>
+                <p class="module-kicker">25 protocols &middot; 10 regions</p>
+                <h3>Emergency Guides</h3>
+              </div>
+            </div>
+            <p>Step-by-step guides for CPR, choking, heavy bleeding, shock, anaphylaxis, burns, fractures, hypothermia, heat illness, bites and poisoning. Emergency and poison numbers for 10 regions sit next to the guides.</p>
+            <ul class="chips" aria-label="Guide topics">
+              <li>CPR</li><li>Choking</li><li>Bleeding</li><li>Shock</li><li>Burns</li><li>Fractures</li><li>Bites</li><li>Poisoning</li>
+            </ul>
+          </article>
+
+          <article class="module reveal">
+            <div class="module-head">
+              <span class="module-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg></span>
+              <div>
+                <p class="module-kicker">157 articles &middot; 577,362 words</p>
+                <h3>Wikipedia Library</h3>
+              </div>
+            </div>
+            <p>Pre-downloaded English Wikipedia articles in plain text. Medical topics come first: 52 emergency and first aid articles and 24 wilderness medicine articles. Then 42 wilderness food, 16 survival and navigation, 15 radio and comms, and 8 emergency reference articles. Search, filter by category, open the contents panel, find text in an article, change text size and print.</p>
+            <ul class="chips" aria-label="Library features">
+              <li>Text only</li><li>Category filters</li><li>Find in article</li><li>Print</li>
+            </ul>
+          </article>
+
+          <article class="module reveal">
+            <div class="module-head">
+              <span class="module-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-map"></use></svg></span>
+              <div>
+                <p class="module-kicker">1:110m basemap &middot; 243 places</p>
+                <h3>Offline Maps</h3>
+              </div>
+            </div>
+            <p>A Natural Earth 1:110m vector base map with 177 countries, 24 lakes, 13 rivers and 243 places. Search for a city, click to place marks, measure a straight-line distance, save marks and export them as JSON. Optional offline tile packs can add local detail. The base map is generalised and not for precise navigation.</p>
+            <ul class="chips" aria-label="Map features">
+              <li>City search</li><li>Place marks</li><li>Measure distance</li><li>Export JSON</li><li>Tile packs</li>
+            </ul>
+          </article>
+
+          <article class="module reveal">
+            <div class="module-head">
+              <span class="module-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg></span>
+              <div>
+                <p class="module-kicker">39 entries</p>
+                <h3>Wilderness Food Guide</h3>
+              </div>
+            </div>
+            <p>3 rules, 15 edible plants, 10 toxic look-alikes, 4 fish and game entries, 4 water entries and 3 preservation entries. Safety notes and look-alike warnings come before the edible entries. Never eat a plant or mushroom unless you are sure of its identity.</p>
+            <ul class="chips" aria-label="Food guide groups">
+              <li>3 rules</li><li>15 edible plants</li><li>10 look-alikes</li><li>4 fish and game</li><li>4 water</li><li>3 preservation</li>
+            </ul>
+          </article>
+
+          <article class="module reveal">
+            <div class="module-head">
+              <span class="module-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-radio"></use></svg></span>
+              <div>
+                <p class="module-kicker">85 channels &middot; 10 services</p>
+                <h3>Radio &amp; Comms</h3>
+              </div>
+            </div>
+            <p>Channels for 10 radio services, with MAYDAY, PAN-PAN and plain-language call scripts. A Morse tool plays a tone and flashes a lamp at 5 to 25 words per minute. A station log keeps what you hear and exports it as text. A field guide explains the basics. This is a reference, not a radio tuner.</p>
+            <ul class="chips" aria-label="Radio features">
+              <li>Channel list</li><li>Call scripts</li><li>Morse tone and lamp</li><li>Station log</li><li>Field guide</li>
+            </ul>
+          </article>
+
+          <article class="module reveal">
+            <div class="module-head">
+              <span class="module-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></span>
+              <div>
+                <p class="module-kicker">Local search &middot; no network</p>
+                <h3>Local helper</h3>
+              </div>
+            </div>
+            <p>Ask a question in plain words. The helper searches and ranks text from the guides, food entries and articles stored in the app, and shows the source text it used. It does not generate new advice and does not contact any AI service. The app tab for it is named Offline AI, but it is a lookup tool, not a chatbot.</p>
+            <ul class="chips" aria-label="Helper features">
+              <li>Ranks stored text</li><li>Shows sources</li><li>No generative model</li><li>No cloud service</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">03 / How it looks</p>
+          <h2>Seven screens. Each one has a single job.</h2>
+          <p class="lede">AEGIS is a full-screen app with a simple side bar. Hover states, keyboard focus and print styles work without a mouse. Everything is readable text, not images.</p>
+        </div>
+
+        <div class="screens-layout">
+          <div class="mock-wrap reveal">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar">
+                <span class="mock-dots"><i></i><i></i><i></i></span>
+                <span class="mock-title">AEGIS / Offline reference</span>
+                <span class="mock-badge">v1.0</span>
+              </div>
+              <div class="mock-body">
+                <ul class="mock-nav">
+                  <li>Overview</li>
+                  <li>Emergency Guides</li>
+                  <li class="on">Wikipedia Library</li>
+                  <li>Offline AI</li>
+                  <li>Offline Maps</li>
+                  <li>Wilderness Food</li>
+                  <li>Radio &amp; Comms</li>
+                </ul>
+                <div class="mock-main">
+                  <div class="mock-search"><span class="mock-slash">/</span> tourniquet</div>
+                  <p class="mock-meta">6 of 157 results</p>
+                  <div class="mock-result">
+                    <strong>Tourniquet</strong>
+                    <span>Wikipedia Library &middot; text match</span>
+                  </div>
+                  <div class="mock-result mock-result-dim">
+                    <strong>Emergency Guides</strong>
+                    <span>25 step-by-step protocols</span>
+                  </div>
+                  <div class="mock-result mock-result-dim">
+                    <strong>Wilderness Food</strong>
+                    <span>39 entries with warnings</span>
+                  </div>
+                  <p class="mock-foot">Stored text stays on this device. No network requests.</p>
+                </div>
+              </div>
+            </div>
+            <p class="mock-caption">Layout illustration. Not a screenshot.</p>
+          </div>
+
+          <ol class="screen-list">
+            <li class="screen-item reveal">
+              <span class="screen-num">01</span>
+              <div class="screen-body">
+                <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>Overview</h3>
+                <p>Start screen with the main actions and a search box. Press <kbd>/</kbd> to jump to search from anywhere in the app.</p>
+              </div>
+              <span class="screen-tag">Home</span>
+            </li>
+            <li class="screen-item reveal">
+              <span class="screen-num">02</span>
+              <div class="screen-body">
+                <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>Emergency Guides</h3>
+                <p>Pick a guide from the list. Each guide shows numbered steps, warnings and when to call for help. Print one guide cleanly to a single sheet.</p>
+              </div>
+              <span class="screen-tag">25 guides</span>
+            </li>
+            <li class="screen-item reveal">
+              <span class="screen-num">03</span>
+              <div class="screen-body">
+                <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg>Wikipedia Library</h3>
+                <p>Browse 157 articles by category. Read in a clean text column with adjustable text size. Search inside an article and print the full text.</p>
+              </div>
+              <span class="screen-tag">157 articles</span>
+            </li>
+            <li class="screen-item reveal">
+              <span class="screen-num">04</span>
+              <div class="screen-body">
+                <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"></use></svg>Local helper</h3>
+                <p>Type a question. The helper lists the best matching passages and guides, with the source title. It says when it finds nothing. The app tab is named Offline AI.</p>
+              </div>
+              <span class="screen-tag">Local search</span>
+            </li>
+            <li class="screen-item reveal">
+              <span class="screen-num">05</span>
+              <div class="screen-body">
+                <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-map"></use></svg>Offline Maps</h3>
+                <p>Pan and zoom the world map. Search a city, drop a mark, measure a straight line between two points and keep marks in a list. Export marks as JSON.</p>
+              </div>
+              <span class="screen-tag">243 places</span>
+            </li>
+            <li class="screen-item reveal">
+              <span class="screen-num">06</span>
+              <div class="screen-body">
+                <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg>Wilderness Food</h3>
+                <p>Read the safety rules first, then browse entries by group. Each entry lists features to check, look-alikes to avoid and warnings.</p>
+              </div>
+              <span class="screen-tag">39 entries</span>
+            </li>
+            <li class="screen-item reveal">
+              <span class="screen-num">07</span>
+              <div class="screen-body">
+                <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-radio"></use></svg>Radio &amp; Comms</h3>
+                <p>Open the channel list and call scripts. Use the Morse tab to type text and play it as a tone or a flashing lamp. Add stations you hear to the log.</p>
+              </div>
+              <span class="screen-tag">85 channels</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">04 / How it works</p>
+          <h2>Plain files, opened by your browser.</h2>
+          <p class="lede">There is no build step, no framework, no account and no outside font or script. The app runs from <code>file://</code> with no web server.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <p class="step-num">Step 01</p>
+            <h3>Unzip or write</h3>
+            <p>Unzip the offline app, or write the live ISO to a USB stick. The files stay on the stick.</p>
+          </article>
+          <article class="step reveal">
+            <p class="step-num">Step 02</p>
+            <h3>Open index.html</h3>
+            <p>A modern browser opens the file directly from disk. No server, no install and no account.</p>
+          </article>
+          <article class="step reveal">
+            <p class="step-num">Step 03</p>
+            <h3>Everything stays local</h3>
+            <p>Text, data, styles, fonts and the map engine are inside the folder. The app makes no network requests.</p>
+          </article>
+        </div>
+
+        <div class="how-grid">
+          <article class="panel reveal">
+            <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-source"></use></svg>The folder</h3>
+            <pre class="tree" aria-label="Folder layout">aegis/
+  index.html
+  assets/   styles, scripts, fonts
+  data/     articles, guides, food, radio, map
+  vendor/   local map engine
+</pre>
+            <p class="panel-note">Keep <code>index.html</code> together with <code>assets/</code>, <code>data/</code> and <code>vendor/</code>. The folder can sit on any drive.</p>
+          </article>
+
+          <article class="panel reveal">
+            <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>What the local helper does</h3>
+            <ul class="bullets">
+              <li>Splits your question into search terms.</li>
+              <li>Searches stored guides, food entries and article passages.</li>
+              <li>Ranks the best matches and shows the source text.</li>
+              <li>Stops there. It does not write new advice, reason like a chatbot or send anything to an AI service.</li>
+            </ul>
+          </article>
+
+          <article class="panel reveal">
+            <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>What stays on your computer</h3>
+            <p class="panel-text">Saved map marks, the radio station log, text size and region choice stay in the browser's local storage on that computer. Nothing is uploaded. Use <strong>Export JSON</strong> on the map page to keep a copy of your marks.</p>
+            <p class="panel-note">On the live USB image, there is no persistence. All of it resets at power off.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-limits" id="limits">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">05 / Limits</p>
+          <h2>Read this before you rely on it.</h2>
+          <p class="lede">AEGIS is a backup reference. It has limits on purpose, and you should know them before an emergency.</p>
+        </div>
+
+        <div class="limits-grid">
+          <article class="limit reveal">
+            <span class="limit-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"></use></svg></span>
+            <div>
+              <h3>The helper is not a chatbot.</h3>
+              <p>It searches and ranks text already stored in the app. It cannot reason about new problems and can miss unusual questions.</p>
+            </div>
+          </article>
+          <article class="limit reveal">
+            <span class="limit-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"></use></svg></span>
+            <div>
+              <h3>A browser cannot tune a radio.</h3>
+              <p>The radio section is a reference and a script book. It does not receive or transmit. Carry a battery radio, a handheld or a PLB for real use.</p>
+            </div>
+          </article>
+          <article class="limit reveal">
+            <span class="limit-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"></use></svg></span>
+            <div>
+              <h3>The map is generalised.</h3>
+              <p>The 1:110m world map is not for precise navigation, surveying or border decisions. Carry a local map and compass.</p>
+            </div>
+          </article>
+          <article class="limit reveal">
+            <span class="limit-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"></use></svg></span>
+            <div>
+              <h3>Guides are study aids, not medical care.</h3>
+              <p>They do not replace certified training, a clinician or your emergency dispatcher. Call local emergency services first.</p>
+            </div>
+          </article>
+          <article class="limit reveal">
+            <span class="limit-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"></use></svg></span>
+            <div>
+              <h3>Wild food can kill.</h3>
+              <p>Never eat a plant or mushroom unless you are sure of its identity. The guide does not cover every region or species.</p>
+            </div>
+          </article>
+          <article class="limit reveal">
+            <span class="limit-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"></use></svg></span>
+            <div>
+              <h3>Local details change.</h3>
+              <p>Emergency numbers, poison lines, radio channels and radio laws differ by country and can change. Check them before you depend on them.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="callout reveal"><span class="callout-label">Note</span>On a computer or phone, the app stores saved marks and logs in the browser profile only. On the live USB image, there is no persistence at all. Everything is erased at power off, including saved PDFs.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="download">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">06 / Get it</p>
+          <h2>Two ways to carry AEGIS.</h2>
+          <p class="lede">Both links open an AnonDrop page. Click the download button. AnonDrop then asks one more click: <strong>"I understand, download anyway"</strong>. Check the SHA256 after download.</p>
+        </div>
+
+        <div class="download-grid">
+          <article class="get-card get-card-zip reveal" id="offline-app">
+            <div class="card-head">
+              <span class="tag tag-amber">Offline app / zip</span>
+              <svg class="card-icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+            </div>
+            <h3>Offline app</h3>
+            <p class="card-desc">The full AEGIS v1.0 app as a zip file. Unzip it, then open <code>aegis/index.html</code> in Chrome, Edge, Firefox or Safari. It works from a USB stick.</p>
+
+            <dl class="facts">
+              <div><dt>Size</dt><dd>1,646,963 bytes</dd></div>
+              <div><dt>Version</dt><dd>v1.0</dd></div>
+              <div><dt>Contents</dt><dd>28 app files</dd></div>
+              <div><dt>Runs on</dt><dd>Any modern browser</dd></div>
+            </dl>
+
+            <div class="hash-box">
+              <div class="hash-label">
+                <span>SHA256 / AEGIS-offline-v1.0.zip</span>
+                <button class="copy-btn" type="button" data-copy="c325c41149ddcfff16d0bfeec29bbaa9dd96811b209a9313772a2791d0e1872a" aria-label="Copy SHA256 for the offline zip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span class="copy-btn-text">Copy</span></button>
+              </div>
+              <code class="hash-code">c325c41149ddcfff16d0bfeec29bbaa9dd96811b209a9313772a2791d0e1872a</code>
+            </div>
+
+            <a class="btn btn-primary btn-block" href="https://anondrop.net/hfzf5a4litzdg43ucwwa" target="_blank" rel="noopener">
+              <span class="btn-label">Download the offline app</span>
+              <span class="btn-meta">AnonDrop &middot; extra click to confirm</span>
+            </a>
+
+            <h4 class="subhead">How to start</h4>
+            <ol class="steps-list">
+              <li>Download the zip at the link above.</li>
+              <li>Click <strong>"I understand, download anyway"</strong> on the page.</li>
+              <li>Check the SHA256 against the value on this page.</li>
+              <li>Unzip the file and keep the <code>aegis</code> folder structure.</li>
+              <li>Open <code>aegis/index.html</code> in your browser, or copy the folder to a USB stick first.</li>
+            </ol>
+            <p class="panel-note">Optional launchers for Windows, Linux and macOS are inside the <code>aegis</code> folder. The browser must run scripts.</p>
+          </article>
+
+          <article class="get-card get-card-iso reveal" id="live-usb">
+            <div class="card-head">
+              <span class="tag tag-green">Live USB image / iso</span>
+              <svg class="card-icon" aria-hidden="true" focusable="false"><use href="#i-usb"></use></svg>
+            </div>
+            <h3>Live USB image</h3>
+            <p class="card-desc">A bootable image that starts a PC straight into AEGIS, full screen, from a USB stick. It runs read-only. Nothing is installed and no network is used.</p>
+
+            <dl class="facts">
+              <div><dt>Size</dt><dd>444,088,320 bytes (423.5 MiB)</dd></div>
+              <div><dt>Version</dt><dd>v1.0</dd></div>
+              <div><dt>Boot</dt><dd>Legacy BIOS and UEFI</dd></div>
+              <div><dt>Needs</dt><dd>USB stick 1 GB+, 2 GB RAM</dd></div>
+            </dl>
+
+            <div class="hash-box">
+              <div class="hash-label">
+                <span>SHA256 / AEGIS-live-v1.0.iso</span>
+                <button class="copy-btn" type="button" data-copy="96cedfa32abda46e0514e6f037fc6e74accff28bc80b76049642edf5d1dff4aa" aria-label="Copy SHA256 for the live USB image"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span class="copy-btn-text">Copy</span></button>
+              </div>
+              <code class="hash-code">96cedfa32abda46e0514e6f037fc6e74accff28bc80b76049642edf5d1dff4aa</code>
+            </div>
+
+            <a class="btn btn-secondary btn-block" href="https://anondrop.net/zlegsfwm55io3m7cbv3a" target="_blank" rel="noopener">
+              <span class="btn-label">Get the live USB image</span>
+              <span class="btn-meta">AnonDrop &middot; extra click to confirm</span>
+            </a>
+
+            <h4 class="subhead">Tested in QEMU/KVM</h4>
+            <ul class="ticks">
+              <li>Clean build and SHA256 check.</li>
+              <li>Legacy BIOS boot from CD, disk copy and USB stick.</li>
+              <li>UEFI boot from CD and USB stick.</li>
+              <li>Kiosk reached every time: guides, library search (6 of 157 for "tourniquet"), maps, food, radio, Morse Play, print to PDF, exit dialog, menu, restart and shutdown keys.</li>
+              <li>The ISO file was unchanged after the hybrid disk test.</li>
+            </ul>
+
+            <h4 class="subhead subhead-warn">Not tested, and limits</h4>
+            <ul class="cautions">
+              <li><strong>No real PC and no real USB stick.</strong> All boots used QEMU/KVM with SeaBIOS and OVMF. Real firmware, USB controllers and graphics cards may differ.</li>
+              <li><strong>Secure Boot must be off.</strong> The boot loader is not signed.</li>
+              <li><strong>No 32-bit UEFI.</strong> x86_64 PC only.</li>
+              <li><strong>No persistence.</strong> Everything is erased at power off, including saved PDFs and marks.</li>
+              <li><strong>US keyboard layout.</strong> PS/2 and laptop touchpads were not tested.</li>
+              <li><strong>The safe graphics (nomodeset) entry was not booted.</strong> It is the same kernel with nomodeset. VESA and fbdev drivers are installed.</li>
+              <li><strong>No real sound test.</strong> The VM had no sound card. The image uses a null audio sink when no card exists.</li>
+            </ul>
+
+            <h4 class="subhead">Keys</h4>
+            <div class="keys">
+              <div><kbd>Alt+F4</kbd> or <kbd>Ctrl+Alt+Q</kbd></div><span>Close the browser and show the exit dialog</span>
+              <div><kbd>Ctrl+Alt+S</kbd></div><span>Shut down the computer</span>
+              <div><kbd>Ctrl+Alt+R</kbd></div><span>Restart AEGIS</span>
+              <div><kbd>Ctrl+Alt+Esc</kbd></div><span>Open the menu while AEGIS is open</span>
+            </div>
+
+            <p class="panel-note">Write steps for Windows, macOS and Linux are in <code>USB.md</code> in the source repository. Write the ISO as a raw image in DD mode. Writing erases the whole USB stick.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="source">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">07 / Source</p>
+          <h2>The app, the build script and the docs.</h2>
+          <p class="lede">The full project is public on GitHub. It holds all 28 app files, the live USB build script and the project documentation.</p>
+        </div>
+
+        <div class="source-card reveal">
+          <div>
+            <p class="source-kicker">Repository</p>
+            <a class="repo-link" href="https://github.com/Project-AEGIS-Offline/Project-AEGIS" target="_blank" rel="noopener">Project-AEGIS-Offline/Project-AEGIS <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/Project-AEGIS-Offline/Project-AEGIS" target="_blank" rel="noopener">
+            <span class="btn-label">View the source</span>
+            <span class="btn-meta">GitHub &middot; public</span>
+          </a>
+        </div>
+
+        <div class="docs-grid">
+          <article class="doc reveal">
+            <p class="doc-name">README.md</p>
+            <p>Project overview, what is included, verification results and how to run the app.</p>
+          </article>
+          <article class="doc reveal">
+            <p class="doc-name">DOWNLOAD.md</p>
+            <p>Download links, sizes, SHA256 values and what the offline zip contains.</p>
+          </article>
+          <article class="doc reveal">
+            <p class="doc-name">USB.md</p>
+            <p>Live USB image: contents, size, SHA256, write steps for Windows, macOS and Linux, boot steps, keys, tests and limits.</p>
+          </article>
+        </div>
+        <p class="callout reveal"><span class="callout-label">Note</span>The live ISO is 444 MB and is not stored in the GitHub repository, because GitHub rejects files over 100 MB. Use the AnonDrop link above. The repository also explains how to rebuild the ISO with <code>iso/build-iso.sh</code>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt section-rely" id="rely">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">08 / Before you rely on it</p>
+          <h2>Keep it close. Test it first. Use your judgment.</h2>
+        </div>
+        <div class="rely-grid">
+          <article class="rely-item reveal">
+            <span class="rely-num">01</span>
+            <h3>This is a backup reference.</h3>
+            <p>Use it when the internet is down or a signal is not there. It is not a first choice over local emergency services and trained people.</p>
+          </article>
+          <article class="rely-item reveal">
+            <span class="rely-num">02</span>
+            <h3>Keep it on a USB stick and test it before you need it.</h3>
+            <p>Download the zip or write the ISO. Open it on the computer you plan to use. Check that the guides, library, map and helper load.</p>
+          </article>
+          <article class="rely-item reveal">
+            <span class="rely-num">03</span>
+            <h3>Call local emergency services first.</h3>
+            <p>Use your own judgment, local responders and medical professionals. Check your local emergency numbers and poison line before an emergency.</p>
+          </article>
+        </div>
+        <div class="actions actions-final reveal">
+          <a class="btn btn-primary" href="https://anondrop.net/hfzf5a4litzdg43ucwwa" target="_blank" rel="noopener">
+            <span class="btn-label">Download the offline app</span>
+            <span class="btn-meta">ZIP &middot; 1,646,963 bytes</span>
+          </a>
+          <a class="btn btn-secondary" href="https://anondrop.net/zlegsfwm55io3m7cbv3a" target="_blank" rel="noopener">
+            <span class="btn-label">Get the live USB image</span>
+            <span class="btn-meta">ISO &middot; 444,088,320 bytes</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Project-AEGIS-Offline/Project-AEGIS" target="_blank" rel="noopener">
+            <span class="btn-label">View the source</span>
+            <span class="btn-meta">GitHub &middot; app and docs</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Project AEGIS, back to top">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg>
+            <span class="brand-text">
+              <span class="brand-name">Project AEGIS</span>
+              <span class="brand-sub">Aid, Emergency Guides, &amp; Information System</span>
+            </span>
+          </a>
+          <p class="footer-text">Offline emergency reference. Version 1.0, December 2026. Runs from a folder, a USB stick, or a bootable USB image.</p>
+          <p class="footer-text footer-small">No trackers. No external fonts. No analytics. This page makes no network calls.</p>
+        </div>
+
+        <div class="checksums">
+          <p class="checksums-title">Checksums / SHA256</p>
+          <div class="checksum-row">
+            <p class="checksum-name">AEGIS-offline-v1.0.zip <span>1,646,963 bytes</span></p>
+            <code class="checksum-value">c325c41149ddcfff16d0bfeec29bbaa9dd96811b209a9313772a2791d0e1872a</code>
+          </div>
+          <div class="checksum-row">
+            <p class="checksum-name">AEGIS-live-v1.0.iso <span>444,088,320 bytes</span></p>
+            <code class="checksum-value">96cedfa32abda46e0514e6f037fc6e74accff28bc80b76049642edf5d1dff4aa</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <ul class="footer-links">
+          <li><a href="https://anondrop.net/hfzf5a4litzdg43ucwwa" target="_blank" rel="noopener">Offline app</a></li>
+          <li><a href="https://anondrop.net/zlegsfwm55io3m7cbv3a" target="_blank" rel="noopener">Live USB image</a></li>
+          <li><a href="https://github.com/Project-AEGIS-Offline/Project-AEGIS" target="_blank" rel="noopener">Source code</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+        <p class="footer-fine">AEGIS is independent. It is not affiliated with Wikipedia, Natural Earth, Leaflet or the emergency organisations cited in its guides. Wikipedia text is CC BY-SA 4.0. Natural Earth data is public domain. Leaflet is BSD-2-Clause.</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
