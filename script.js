@@ -60,7 +60,7 @@
 
   function setCurrent(id) {
     navLinks.forEach(function (link) {
-      if (link.getAttribute('href') === '#' + id) {
+      if (id && link.getAttribute('href') === '#' + id) {
         link.setAttribute('aria-current', 'location');
       } else {
         link.removeAttribute('aria-current');
@@ -69,36 +69,31 @@
   }
 
   if (sections.length && 'IntersectionObserver' in window) {
-    var visible = new Map();
-    var navObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          visible.set(entry.target.id, entry.boundingClientRect.top);
-        } else {
-          visible.delete(entry.target.id);
+    /* Pick the section under a point about 42% down the screen.
+       Hero and the final section have no nav links, so the highlight clears there. */
+    function updateCurrent() {
+      var center = window.innerHeight * 0.425;
+      var current = null;
+      sections.forEach(function (section) {
+        var rect = section.getBoundingClientRect();
+        if (rect.top <= center && rect.bottom > center) {
+          current = section.id;
         }
       });
-      if (visible.size) {
-        var current = null;
-        visible.forEach(function (top, id) {
-          if (current === null || Math.abs(top) < Math.abs(visible.get(current))) {
-            current = id;
-          }
-        });
-        setCurrent(current);
-      }
-    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+      setCurrent(current);
+    }
+
+    var navObserver = new IntersectionObserver(updateCurrent, {
+      rootMargin: '-40% 0px -55% 0px',
+      threshold: 0,
+    });
 
     sections.forEach(function (section) {
       navObserver.observe(section);
     });
 
-    document.addEventListener('click', function (event) {
-      var link = event.target.closest ? event.target.closest('.nav a[href^="#"]') : null;
-      if (link) {
-        setCurrent(link.getAttribute('href').slice(1));
-      }
-    });
+    window.addEventListener('resize', updateCurrent);
+    updateCurrent();
   }
 
   /* Copy SHA256 values. */
@@ -147,7 +142,9 @@
 
   Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function (button) {
     button.addEventListener('click', function () {
-      var value = button.getAttribute('data-copy') || '';
+      var box = button.closest ? button.closest('.hash-box') : null;
+      var code = box ? box.querySelector('.hash-code') : null;
+      var value = code ? code.textContent.trim() : '';
       copyText(value).then(
         function () {
           flashButton(button, 'Copied', true);
