@@ -1933,6 +1933,17 @@ h1 {
   transform: none;
 }
 
+/* Print: show all revealed content even before the scroll observer runs */
+
+@media print {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Responsive */
 
 @media (max-width: 1060px) {
@@ -2177,8 +2188,10 @@ h1 {
     animation: none;
   }
 
+  .reveal,
   .reveal-on .reveal {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
   }
 }
