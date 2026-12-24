@@ -9,6 +9,7 @@ Live site: https://project-aegis-offline.github.io/
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page content and structure: sections, navigation, download links, and SHA256 values. |
+| `quick-card.html` | Standalone printable one-page quick-reference card linked from the download section. |
 | `styles.css` | All styles: layout, responsive rules, and print rules. |
 | `script.js` | Progressive enhancements: scroll reveal, active nav link, and copy SHA256 buttons. Without JavaScript, all content stays visible. |
 | `assets/favicon.svg` | Site icon. |
