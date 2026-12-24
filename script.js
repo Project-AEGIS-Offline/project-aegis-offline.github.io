@@ -50,6 +50,27 @@
     revealAll();
   }
 
+  /* Keyboard focus reveals its section and scrolls it into view without
+     waiting for the observer or a smooth-scroll animation. */
+  document.addEventListener('focusin', function (e) {
+    var target = e.target;
+    if (!target || !target.closest) {
+      return;
+    }
+    var item = target.closest('.reveal');
+    if (item) {
+      item.classList.add('is-visible');
+    }
+    var r = target.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      try {
+        target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      } catch (err) {
+        target.scrollIntoView(false);
+      }
+    }
+  });
+
   /* Highlight the current section in the header nav. */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
   var sections = navLinks

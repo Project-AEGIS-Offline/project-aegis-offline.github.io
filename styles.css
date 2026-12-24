@@ -12,6 +12,7 @@
   --ink-faint: #94aa9d;
   --line: #1f352b;
   --line-strong: #2f4f40;
+  --line-control: #5c7766;
   --amber: #ffb224;
   --amber-bright: #ffc85a;
   --amber-dim: rgba(255, 178, 36, 0.09);
@@ -83,10 +84,15 @@ a:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+pre:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
 }
 
 ::selection {
@@ -455,7 +461,7 @@ h1 {
 
 .btn-secondary {
   background: var(--panel-2);
-  border-color: var(--line-strong);
+  border-color: var(--line-control);
   color: var(--ink);
 }
 
@@ -471,7 +477,7 @@ h1 {
 
 .btn-ghost {
   background: transparent;
-  border-color: var(--line);
+  border-color: var(--line-control);
   color: var(--ink);
 }
 
@@ -481,7 +487,7 @@ h1 {
 
 .btn-ghost:hover {
   background: var(--panel);
-  border-color: var(--line-strong);
+  border-color: var(--amber);
   color: var(--ink);
 }
 
@@ -1531,7 +1537,7 @@ h1 {
   align-items: center;
   gap: 5px;
   padding: 4px 7px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-control);
   border-radius: 2px;
   background: transparent;
   font-family: var(--mono);
@@ -1558,7 +1564,7 @@ h1 {
 }
 
 .copy-btn.is-copied {
-  border-color: var(--amber-line);
+  border-color: var(--amber);
   color: var(--amber);
 }
 
@@ -1931,6 +1937,13 @@ h1 {
 .reveal-on .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Keyboard focus must be visible immediately, even before a section reveals. */
+.reveal-on .reveal:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 /* Print: show all revealed content even before the scroll observer runs */
