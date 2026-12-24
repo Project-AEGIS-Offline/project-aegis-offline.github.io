@@ -562,12 +562,14 @@
 
         <div class="download-grid">
           <article class="get-card get-card-zip reveal" id="offline-app">
+            <div class="keep-with-next">
             <div class="card-head">
               <span class="tag tag-amber">Offline app / zip</span>
               <svg class="card-icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
             </div>
             <h3>Offline app</h3>
             <p class="card-desc">The full AEGIS v1.0 app as a zip file. Unzip it, then open <code>aegis/index.html</code> in Chrome, Edge, Firefox or Safari. It works from a USB stick.</p>
+            </div>
 
             <dl class="facts">
               <div><dt>Size</dt><dd>1,646,963 bytes</dd></div>
@@ -589,6 +591,7 @@
               <span class="btn-meta">AnonDrop &middot; extra click to confirm</span>
             </a>
 
+            <div class="keep-with-next">
             <h4 class="subhead">How to start</h4>
             <ol class="steps-list">
               <li>Download the zip at the link above.</li>
@@ -597,16 +600,19 @@
               <li>Unzip the file and keep the <code>aegis</code> folder structure.</li>
               <li>Open <code>aegis/index.html</code> in your browser, or copy the folder to a USB stick first.</li>
             </ol>
+            </div>
             <p class="panel-note">Optional launchers for Windows, Linux and macOS are inside the <code>aegis</code> folder. The browser must run scripts.</p>
           </article>
 
           <article class="get-card get-card-iso reveal" id="live-usb">
+            <div class="keep-with-next">
             <div class="card-head">
               <span class="tag tag-green">Live USB image / iso</span>
               <svg class="card-icon" aria-hidden="true" focusable="false"><use href="#i-usb"></use></svg>
             </div>
             <h3>Live USB image</h3>
             <p class="card-desc">A bootable image that starts a PC straight into AEGIS, full screen, from a USB stick. It runs read-only. Nothing is installed and no network is used.</p>
+            </div>
 
             <dl class="facts">
               <div><dt>Size</dt><dd>444,088,320 bytes (423.5 MiB)</dd></div>
@@ -628,6 +634,7 @@
               <span class="btn-meta">AnonDrop &middot; extra click to confirm</span>
             </a>
 
+            <div class="keep-with-next">
             <h4 class="subhead">Tested in QEMU/KVM</h4>
             <ul class="ticks">
               <li>Clean build and SHA256 check.</li>
@@ -636,7 +643,9 @@
               <li>Kiosk reached every time: guides, library search (6 of 157 for "tourniquet"), maps, food, radio, Morse Play, print to PDF, exit dialog, menu, restart and shutdown keys.</li>
               <li>The ISO file was unchanged after the hybrid disk test.</li>
             </ul>
+            </div>
 
+            <div class="keep-with-next">
             <h4 class="subhead subhead-warn">Not tested, and limits</h4>
             <ul class="cautions">
               <li><strong>No real PC and no real USB stick.</strong> All boots used QEMU/KVM with SeaBIOS and OVMF. Real firmware, USB controllers and graphics cards may differ.</li>
@@ -647,13 +656,16 @@
               <li><strong>The safe graphics (nomodeset) entry was not booted.</strong> It is the same kernel with nomodeset. VESA and fbdev drivers are installed.</li>
               <li><strong>No real sound test.</strong> The VM had no sound card. The image uses a null audio sink when no card exists.</li>
             </ul>
+            </div>
 
+            <div class="keep-with-next">
             <h4 class="subhead">Keys</h4>
             <div class="keys">
               <div><kbd>Alt+F4</kbd> or <kbd>Ctrl+Alt+Q</kbd></div><span>Close the browser and show the exit dialog</span>
               <div><kbd>Ctrl+Alt+S</kbd></div><span>Shut down the computer</span>
               <div><kbd>Ctrl+Alt+R</kbd></div><span>Restart AEGIS</span>
               <div><kbd>Ctrl+Alt+Esc</kbd></div><span>Open the menu while AEGIS is open</span>
+            </div>
             </div>
 
             <p class="panel-note">Write steps for Windows, macOS and Linux are in <code>USB.md</code> in the source repository. Write the ISO as a raw image in DD mode. Writing erases the whole USB stick.</p>
@@ -701,6 +713,7 @@
 
     <section class="section section-alt section-rely" id="rely">
       <div class="wrap">
+        <div class="keep-with-next">
         <div class="section-head reveal">
           <p class="label">08 / Before you rely on it</p>
           <h2>Keep it close. Test it first. Use your judgment.</h2>
@@ -721,6 +734,7 @@
             <h3>Call local emergency services first.</h3>
             <p>Use your own judgment, local responders and medical professionals. Check your local emergency numbers and poison line before an emergency.</p>
           </article>
+        </div>
         </div>
         <div class="actions actions-final reveal">
           <a class="btn btn-primary" href="https://anondrop.net/hfzf5a4litzdg43ucwwa" target="_blank" rel="noopener">

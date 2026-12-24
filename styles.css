@@ -1942,6 +1942,57 @@ h1 {
     transform: none !important;
     transition: none !important;
   }
+
+  .feature-grid,
+  .module-grid,
+  .steps,
+  .how-grid,
+  .limits-grid,
+  .download-grid,
+  .docs-grid,
+  .rely-grid {
+    display: block;
+  }
+
+  .feature-grid > * + *,
+  .module-grid > * + *,
+  .steps > * + *,
+  .how-grid > * + *,
+  .docs-grid > * + * {
+    margin-top: 16px;
+  }
+
+  .limits-grid > * + * {
+    margin-top: 1px;
+  }
+
+  .download-grid > * + * {
+    margin-top: 20px;
+  }
+
+  .rely-grid > * + * {
+    margin-top: 24px;
+  }
+
+  .module {
+    display: block;
+  }
+
+  .keep-with-next,
+  .section-head,
+  .feature,
+  .module,
+  .screen-item,
+  .screen-body,
+  .step,
+  .panel,
+  .limit,
+  .limit > div,
+  .doc,
+  .rely-item {
+    break-inside: avoid;
+    break-before: auto;
+  }
 }
 
 /* Responsive */
@@ -2058,8 +2109,14 @@ h1 {
     display: none;
   }
 
-  .nav-optional {
-    display: none;
+  html {
+    scroll-padding-top: 160px;
+  }
+
+  .nav ul {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 8px;
   }
 
   .brand-mark {
@@ -2107,7 +2164,7 @@ h1 {
   }
 
   .get-card {
-    scroll-margin-top: 140px;
+    scroll-margin-top: 160px;
   }
 
   .stat {
@@ -2145,8 +2202,8 @@ h1 {
   }
 
   .nav a {
-    font-size: 9px;
-    letter-spacing: 0.07em;
+    font-size: 10px;
+    letter-spacing: 0.08em;
   }
 
   h1 {
